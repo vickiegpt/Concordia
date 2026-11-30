@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>hetgpu.js self-test</title>
+<pre id="log"></pre>
+<script type="module">
+import { HetGpu, PtxTranslator } from '../hetgpu.js';
+import { selftest } from './selftest.js';
+const out = document.getElementById('log');
+const log = (s) => (out.textContent += s + '\n');
+try {
+  const translator = await PtxTranslator.load(new URL('../dist/ptx_wgsl_web.wasm', import.meta.url));
+  const gpu = await HetGpu.create({ translator });
+  log(`adapter: ${gpu.deviceName}`);
+  const ptx = await (await fetch(new URL('../../ptx_wgsl/tests/data/bench.ptx', import.meta.url))).text();
+  window.__result = await selftest(gpu, ptx, log);
+  log('PASS');
+} catch (e) {
+  log(`FAIL ${e.code ?? ''} ${e.message}`);
+  window.__result = { error: e.message };
+}
+</script>

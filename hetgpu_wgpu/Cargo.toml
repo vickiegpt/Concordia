@@ -1,0 +1,14 @@
+[package]
+name = "hetgpu_wgpu"
+version = "0.1.0"
+edition = "2021"
+description = "hetGPU runtime: runs PTX through ptx_wgsl on wgpu (Vulkan, Metal, DX12, GL) behind a CUDA-driver-like C ABI"
+license = "MIT OR Apache-2.0"
+
+[lib]
+crate-type = ["rlib", "staticlib", "cdylib"]
+
+[dependencies]
+ptx_wgsl = { path = "../ptx_wgsl" }
+wgpu = "27"
+pollster = "0.4"

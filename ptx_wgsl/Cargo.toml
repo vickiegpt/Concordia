@@ -1,0 +1,14 @@
+[package]
+name = "ptx_wgsl"
+version = "0.1.0"
+edition = "2021"
+description = "hetGPU backend: PTX -> WGSL compute shaders for WebGPU (and Vulkan through naga)"
+license = "MIT OR Apache-2.0"
+
+[lib]
+
+[dependencies]
+ptx_parser = { path = "../ptx_parser" }
+
+[dev-dependencies]
+naga = { version = "27", features = ["wgsl-in"] }
